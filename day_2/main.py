@@ -1,4 +1,12 @@
 waypoints = ["r", "o", "y", "g", "b", "v"]
+optimalPoints = {
+    "r": 0,
+    "v": 1,
+    "b": 2,
+    "g": 3,
+    "y": 4,
+    "o": 5
+}
 
 
 def getDistances():
@@ -20,7 +28,7 @@ def getProgram():
 
 def calcDistance():
     distances = getDistances()
-    program = getProgram()
+    program = sorted(getProgram(), key=lambda x: optimalPoints[x])
     totalDistance = 0
     currentPoint = "r"
 
